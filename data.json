@@ -3,241 +3,550 @@
     {
       "id": 1,
       "name": "美股",
+      "suggestedRatio": "0.375",
       "sortOrder": 0
     },
     {
       "id": 2,
       "name": "A+H股",
+      "suggestedRatio": "0.1875",
       "sortOrder": 1
+    },
+    {
+      "id": 3,
+      "name": "日股",
+      "suggestedRatio": "0.1875",
+      "sortOrder": 2
+    },
+    {
+      "id": 4,
+      "name": "黄金",
+      "suggestedRatio": "0.08",
+      "sortOrder": 3
+    },
+    {
+      "id": 5,
+      "name": "虚拟货币",
+      "suggestedRatio": "0.12",
+      "sortOrder": 4
+    },
+    {
+      "id": 6,
+      "name": "现金",
+      "suggestedRatio": "0.05",
+      "sortOrder": 5
     }
   ],
   "assets": [
     {
       "id": 1,
       "categoryId": 1,
-      "name": "谷歌",
+      "name": "特斯拉（USD）",
       "currency": "USD",
       "sortOrder": 0
     },
     {
       "id": 2,
       "categoryId": 1,
-      "name": "QQQ （USD）",
+      "name": "谷歌",
       "currency": "USD",
       "sortOrder": 1
     },
     {
       "id": 3,
       "categoryId": 1,
-      "name": "特斯拉（USD）",
+      "name": "微软",
       "currency": "USD",
       "sortOrder": 2
     },
     {
       "id": 4,
+      "categoryId": 1,
+      "name": "苹果",
+      "currency": "USD",
+      "sortOrder": 3
+    },
+    {
+      "id": 5,
       "categoryId": 2,
       "name": "贵州茅台",
       "currency": "CNY",
-      "sortOrder": 0
+      "sortOrder": 4
+    },
+    {
+      "id": 6,
+      "categoryId": 2,
+      "name": "顺丰控股",
+      "currency": "CNY",
+      "sortOrder": 5
+    },
+    {
+      "id": 7,
+      "categoryId": 2,
+      "name": "洋河股份",
+      "currency": "CNY",
+      "sortOrder": 6
+    },
+    {
+      "id": 8,
+      "categoryId": 1,
+      "name": "纳指QQQ ",
+      "currency": "USD",
+      "sortOrder": 7
+    },
+    {
+      "id": 9,
+      "categoryId": 3,
+      "name": "易方达日经225指数基金（USD）",
+      "currency": "USD",
+      "sortOrder": 8
+    },
+    {
+      "id": 10,
+      "categoryId": 1,
+      "name": "携程网",
+      "currency": "USD",
+      "sortOrder": 9
+    },
+    {
+      "id": 11,
+      "categoryId": 1,
+      "name": "塔吉特",
+      "currency": "USD",
+      "sortOrder": 10
+    },
+    {
+      "id": 12,
+      "categoryId": 3,
+      "name": "富达日本价值型基金（USD）",
+      "currency": "USD",
+      "sortOrder": 11
+    },
+    {
+      "id": 13,
+      "categoryId": 2,
+      "name": "景顺长城沪港深精选股票基金（定投中）",
+      "currency": "CNY",
+      "sortOrder": 12
+    },
+    {
+      "id": 14,
+      "categoryId": 6,
+      "name": "余额宝",
+      "currency": "CNY",
+      "sortOrder": 13
+    },
+    {
+      "id": 15,
+      "categoryId": 5,
+      "name": "ETH",
+      "currency": "CNY",
+      "sortOrder": 14
+    },
+    {
+      "id": 16,
+      "categoryId": 5,
+      "name": "BTC",
+      "currency": "CNY",
+      "sortOrder": 15
+    },
+    {
+      "id": 17,
+      "categoryId": 4,
+      "name": "黄金ETF",
+      "currency": "CNY",
+      "sortOrder": 16
+    },
+    {
+      "id": 18,
+      "categoryId": 6,
+      "name": "民生香港",
+      "currency": "USD",
+      "sortOrder": 17
+    },
+    {
+      "id": 19,
+      "categoryId": 6,
+      "name": "A股账户",
+      "currency": "CNY",
+      "sortOrder": 18
+    },
+    {
+      "id": 20,
+      "categoryId": 3,
+      "name": "日本ETF",
+      "currency": "CNY",
+      "sortOrder": 19
+    },
+    {
+      "id": 21,
+      "categoryId": 6,
+      "name": "邮政银行现金账户",
+      "currency": "CNY",
+      "sortOrder": 20
+    },
+    {
+      "id": 22,
+      "categoryId": 6,
+      "name": "美股账户",
+      "currency": "USD",
+      "sortOrder": 21
+    },
+    {
+      "id": 23,
+      "categoryId": 6,
+      "name": "USDT",
+      "currency": "USD",
+      "sortOrder": 22
+    },
+    {
+      "id": 24,
+      "categoryId": 6,
+      "name": "港股账户（HKD）",
+      "currency": "CNY",
+      "sortOrder": 23
     }
   ],
   "snapshots": [
     {
       "id": 1,
-      "snapshotDate": "2025-11-19T05:00:00.000Z",
-      "label": "1119"
-    },
-    {
-      "id": 2,
-      "snapshotDate": "2025-11-22T05:00:00.000Z",
-      "label": "1122"
-    },
-    {
-      "id": 3,
-      "snapshotDate": "2025-11-27T05:00:00.000Z",
-      "label": "1127"
-    },
-    {
-      "id": 4,
-      "snapshotDate": "2025-12-07T05:00:00.000Z",
-      "label": "1207"
-    },
-    {
-      "id": 5,
-      "snapshotDate": "2025-12-16T05:00:00.000Z",
-      "label": "1216"
-    },
-    {
-      "id": 6,
-      "snapshotDate": "2026-01-07T05:00:00.000Z",
-      "label": "0107"
-    },
-    {
-      "id": 7,
-      "snapshotDate": "2026-01-14T05:00:00.000Z",
-      "label": "0114"
+      "snapshotDate": "2026-12-10T00:00:00.000Z",
+      "label": "1210"
     }
   ],
   "assetValues": [
     {
       "id": 1,
       "assetId": 1,
-      "snapshotId": 4,
-      "originalValue": "27370.5",
-      "cnyValue": "27370.5",
-      "changeFromPrevious": "0"
+      "snapshotId": 1,
+      "originalValue": "0",
+      "cnyValue": "0.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.000000"
     },
     {
       "id": 2,
-      "assetId": 1,
-      "snapshotId": 5,
-      "originalValue": "34506",
-      "cnyValue": "34506",
-      "changeFromPrevious": "0"
+      "assetId": 2,
+      "snapshotId": 1,
+      "originalValue": "13454.28",
+      "cnyValue": "90143.68",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.080661"
     },
     {
       "id": 3,
-      "assetId": 1,
-      "snapshotId": 6,
-      "originalValue": "37892.7",
-      "cnyValue": "37892.7",
-      "changeFromPrevious": "0"
+      "assetId": 3,
+      "snapshotId": 1,
+      "originalValue": "2716",
+      "cnyValue": "18197.20",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.016283"
     },
     {
       "id": 4,
-      "assetId": 1,
-      "snapshotId": 7,
-      "originalValue": "5726",
-      "cnyValue": "40654.6",
-      "changeFromPrevious": "0"
+      "assetId": 4,
+      "snapshotId": 1,
+      "originalValue": "6565.45",
+      "cnyValue": "43988.51",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.039361"
     },
     {
       "id": 5,
-      "assetId": 2,
+      "assetId": 5,
       "snapshotId": 1,
-      "originalValue": "17685",
-      "cnyValue": "17685",
-      "changeFromPrevious": "0"
+      "originalValue": "128600",
+      "cnyValue": "128600.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.115072"
     },
     {
       "id": 6,
-      "assetId": 2,
-      "snapshotId": 2,
-      "originalValue": "50203",
-      "cnyValue": "50203",
-      "changeFromPrevious": "0"
+      "assetId": 6,
+      "snapshotId": 1,
+      "originalValue": "9354",
+      "cnyValue": "9354.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.008370"
     },
     {
       "id": 7,
-      "assetId": 2,
-      "snapshotId": 3,
-      "originalValue": "52334.1",
-      "cnyValue": "52334.1",
-      "changeFromPrevious": "0"
+      "assetId": 7,
+      "snapshotId": 1,
+      "originalValue": "22242",
+      "cnyValue": "22242.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.019902"
     },
     {
       "id": 8,
-      "assetId": 2,
-      "snapshotId": 4,
-      "originalValue": "53285.5",
-      "cnyValue": "53285.5",
-      "changeFromPrevious": "0"
+      "assetId": 8,
+      "snapshotId": 1,
+      "originalValue": "12513.36",
+      "cnyValue": "83839.51",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.075020"
     },
     {
       "id": 9,
-      "assetId": 2,
-      "snapshotId": 5,
-      "originalValue": "51581.5",
-      "cnyValue": "51581.5",
-      "changeFromPrevious": "0"
+      "assetId": 9,
+      "snapshotId": 1,
+      "originalValue": "7041.215902",
+      "cnyValue": "47176.15",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.042214"
     },
     {
       "id": 10,
-      "assetId": 2,
-      "snapshotId": 6,
-      "originalValue": "53129.3",
-      "cnyValue": "53129.3",
-      "changeFromPrevious": "0"
+      "assetId": 10,
+      "snapshotId": 1,
+      "originalValue": "3603.75",
+      "cnyValue": "24145.13",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.021605"
     },
     {
       "id": 11,
-      "assetId": 2,
-      "snapshotId": 7,
-      "originalValue": "7500",
-      "cnyValue": "53250",
-      "changeFromPrevious": "0"
+      "assetId": 11,
+      "snapshotId": 1,
+      "originalValue": "2432.32",
+      "cnyValue": "16296.54",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.014582"
     },
     {
       "id": 12,
-      "assetId": 3,
-      "snapshotId": 2,
-      "originalValue": "22180",
-      "cnyValue": "22180",
-      "changeFromPrevious": "0"
+      "assetId": 12,
+      "snapshotId": 1,
+      "originalValue": "14470.528799999998",
+      "cnyValue": "96952.54",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.086754"
     },
     {
       "id": 13,
-      "assetId": 3,
-      "snapshotId": 3,
-      "originalValue": "24232.3",
-      "cnyValue": "24232.3",
-      "changeFromPrevious": "0"
+      "assetId": 13,
+      "snapshotId": 1,
+      "originalValue": "112681.7392",
+      "cnyValue": "112681.74",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.100828"
     },
     {
       "id": 14,
-      "assetId": 4,
+      "assetId": 14,
       "snapshotId": 1,
-      "originalValue": "287026",
-      "cnyValue": "287026",
-      "changeFromPrevious": "0"
+      "originalValue": "0",
+      "cnyValue": "0.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.000000"
     },
     {
       "id": 15,
-      "assetId": 4,
-      "snapshotId": 2,
-      "originalValue": "294200",
-      "cnyValue": "294200",
-      "changeFromPrevious": "0"
+      "assetId": 15,
+      "snapshotId": 1,
+      "originalValue": "51968.145590399996",
+      "cnyValue": "51968.15",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.046501"
     },
     {
       "id": 16,
-      "assetId": 4,
-      "snapshotId": 3,
-      "originalValue": "289460",
-      "cnyValue": "289460",
-      "changeFromPrevious": "0"
+      "assetId": 16,
+      "snapshotId": 1,
+      "originalValue": "42356.153719999995",
+      "cnyValue": "42356.15",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.037901"
     },
     {
       "id": 17,
-      "assetId": 4,
-      "snapshotId": 4,
-      "originalValue": "286002",
-      "cnyValue": "286002",
-      "changeFromPrevious": "0"
+      "assetId": 17,
+      "snapshotId": 1,
+      "originalValue": "22706.4",
+      "cnyValue": "22706.40",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.020318"
     },
     {
       "id": 18,
-      "assetId": 4,
-      "snapshotId": 5,
-      "originalValue": "283400",
-      "cnyValue": "283400",
-      "changeFromPrevious": "0"
+      "assetId": 18,
+      "snapshotId": 1,
+      "originalValue": "8460",
+      "cnyValue": "56682.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.050719"
+    },
+    {
+      "id": 19,
+      "assetId": 19,
+      "snapshotId": 1,
+      "originalValue": "23008.49",
+      "cnyValue": "23008.49",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.020588"
+    },
+    {
+      "id": 20,
+      "assetId": 20,
+      "snapshotId": 1,
+      "originalValue": "0",
+      "cnyValue": "0.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.000000"
+    },
+    {
+      "id": 21,
+      "assetId": 21,
+      "snapshotId": 1,
+      "originalValue": "144165.67",
+      "cnyValue": "144165.67",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.129000"
+    },
+    {
+      "id": 22,
+      "assetId": 22,
+      "snapshotId": 1,
+      "originalValue": "7573.9400000000005",
+      "cnyValue": "50745.40",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.045407"
+    },
+    {
+      "id": 23,
+      "assetId": 23,
+      "snapshotId": 1,
+      "originalValue": "0",
+      "cnyValue": "0.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.000000"
+    },
+    {
+      "id": 24,
+      "assetId": 24,
+      "snapshotId": 1,
+      "originalValue": "32310",
+      "cnyValue": "32310.00",
+      "changeFromPrevious": "0",
+      "currentRatio": "0.028911"
     }
   ],
-  "cashFlows": [],
-  "exchangeRates": [],
-  "portfolioSummary": [],
+  "cashFlows": [
+    {
+      "id": 1,
+      "flowDate": "2025-12-18T16:00:00.000Z",
+      "flowType": "inflow",
+      "amount": "15000",
+      "originalAmount": "15000",
+      "currency": "CNY",
+      "cnyAmount": "15000.00",
+      "description": "转入买USDT",
+      "sourceAccount": "工资"
+    },
+    {
+      "id": 2,
+      "flowDate": "2026-01-05T16:00:00.000Z",
+      "flowType": "outflow",
+      "amount": "122252",
+      "originalAmount": "122252",
+      "currency": "CNY",
+      "cnyAmount": "122252.00",
+      "description": "A股5W，剩余美股转出，买入第二年香港保险",
+      "sourceAccount": "投资转出"
+    },
+    {
+      "id": 3,
+      "flowDate": "2026-01-29T16:00:00.000Z",
+      "flowType": "inflow",
+      "amount": "30030",
+      "originalAmount": "30030",
+      "currency": "CNY",
+      "cnyAmount": "30030.00",
+      "description": "买USDT",
+      "sourceAccount": "工资"
+    },
+    {
+      "id": 4,
+      "flowDate": "2026-01-29T16:00:00.000Z",
+      "flowType": "inflow",
+      "amount": "19970",
+      "originalAmount": "19970",
+      "currency": "CNY",
+      "cnyAmount": "19970.00",
+      "description": "家庭基金卡转出买USDT",
+      "sourceAccount": "配偶"
+    },
+    {
+      "id": 5,
+      "flowDate": "2026-02-11T12:25:09.615Z",
+      "flowType": "inflow",
+      "amount": "5000",
+      "originalAmount": "5000",
+      "currency": "CNY",
+      "cnyAmount": "5000.00",
+      "description": "邮政卡余额告急从工资转入",
+      "sourceAccount": "工资"
+    },
+    {
+      "id": 6,
+      "flowDate": "2026-04-10T16:00:00.000Z",
+      "flowType": "inflow",
+      "amount": "9198",
+      "originalAmount": "9198",
+      "currency": "CNY",
+      "cnyAmount": "9198.00",
+      "description": "电脑退款后换成美金打入民生香港账户",
+      "sourceAccount": "工资"
+    }
+  ],
+  "exchangeRates": [
+    {
+      "id": 1,
+      "fromCurrency": "HKD",
+      "toCurrency": "CNY",
+      "rate": "0.8705",
+      "effectiveDate": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "fromCurrency": "JPY",
+      "toCurrency": "CNY",
+      "rate": "0.043",
+      "effectiveDate": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "fromCurrency": "USD",
+      "toCurrency": "CNY",
+      "rate": "6.7",
+      "effectiveDate": "2026-12-10T00:00:00.000Z"
+    }
+  ],
+  "portfolioSummary": [
+    {
+      "id": 1,
+      "snapshotId": 1,
+      "totalValue": "1117559.26",
+      "changeFromPrevious": "0",
+      "changeFromTwoPrevious": "0"
+    }
+  ],
   "familyMembers": [],
   "insurancePolicies": [],
+  "realEstate": [],
+  "majorExpenses": [],
   "nextIds": {
-    "categories": 3,
-    "assets": 5,
-    "snapshots": 8,
-    "assetValues": 19,
-    "cashFlows": 1,
-    "exchangeRates": 1,
-    "portfolioSummary": 1,
+    "categories": 7,
+    "assets": 25,
+    "snapshots": 2,
+    "assetValues": 25,
+    "cashFlows": 7,
+    "exchangeRates": 4,
+    "portfolioSummary": 2,
     "familyMembers": 1,
-    "insurancePolicies": 1
+    "insurancePolicies": 1,
+    "realEstate": 1,
+    "majorExpenses": 1
   }
 }

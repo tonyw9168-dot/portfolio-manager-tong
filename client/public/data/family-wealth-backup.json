@@ -1,0 +1,975 @@
+{
+  "meta": {
+    "name": "FamilyWealth 家庭资产管理系统",
+    "sourceUrl": "https://my-language-pal-33.lovable.app/",
+    "exportedAt": "2026-12-10T04:29:16.670Z",
+    "snapshotDate": "2026-12-10",
+    "assetCount": 24,
+    "fundingInflowCount": 6,
+    "insuranceCount": 0,
+    "totalValueCny": 1117559.26,
+    "totalCostCny": 1109450.89,
+    "totalProfitCny": 8108.37,
+    "targetRatios": {
+      "美股": 0.375,
+      "A+H股": 0.1875,
+      "日股": 0.1875,
+      "黄金": 0.08,
+      "虚拟货币": 0.12,
+      "现金": 0.05
+    }
+  },
+  "assets": [
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 0,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 0,
+      "dca_config": null,
+      "history": [
+        {
+          "cnyValue": 0,
+          "date": "1119",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 22180,
+          "date": "1122",
+          "originalAmount": 22180,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 24232.3,
+          "date": "1127",
+          "originalAmount": 24232.3,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1207",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1216",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0107",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0114",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0117",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0123",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0204",
+          "originalAmount": 0,
+          "periodChange": 0
+        }
+      ],
+      "holding_action": null,
+      "id": "ef280ae9-f56c-4b98-8bb9-9d2c09ec9c46",
+      "manual_pnl": null,
+      "name": "特斯拉（USD）",
+      "quantity": 0,
+      "status": "cleared",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-02-11T10:58:47.994431+00:00",
+      "valuation": 0
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 11783.3283,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 354.06,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "b0b9afd9-7879-46e9-abf7-1b11b744018a",
+      "manual_pnl": null,
+      "name": "谷歌",
+      "quantity": 38,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:15:24.312798+00:00",
+      "valuation": 13454.28
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 1864.4363636363637,
+      "created_at": "2026-03-27T15:11:45.538255+00:00",
+      "currency": "USD",
+      "current_price": 543.2,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "4be9bb56-55f3-4cb4-a4fc-f9a5fb5b470f",
+      "manual_pnl": null,
+      "name": "微软",
+      "quantity": 5,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T13:58:34.301167+00:00",
+      "valuation": 2716
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 4936.485,
+      "created_at": "2026-02-20T12:10:28.511517+00:00",
+      "currency": "USD",
+      "current_price": 345.55,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "a6171c4d-d36f-4a8f-94ba-ba4b17fe437f",
+      "manual_pnl": null,
+      "name": "苹果",
+      "quantity": 19,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:04:17.086333+00:00",
+      "valuation": 6565.45
+    },
+    {
+      "cash_flows": null,
+      "category": "A+H股",
+      "cleared_config": null,
+      "cost": 135434.8,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 1286,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "15fd15de-6d7d-4969-a8dd-f8992442495c",
+      "manual_pnl": null,
+      "name": "贵州茅台",
+      "quantity": 100,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:05:13.948029+00:00",
+      "valuation": 128600
+    },
+    {
+      "cash_flows": null,
+      "category": "A+H股",
+      "cleared_config": null,
+      "cost": 23764.2,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 31.18,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "6bd90e22-89f2-4da4-8325-51c4b51a7bd0",
+      "manual_pnl": null,
+      "name": "顺丰控股",
+      "quantity": 300,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:05:42.251542+00:00",
+      "valuation": 9354
+    },
+    {
+      "cash_flows": null,
+      "category": "A+H股",
+      "cleared_config": null,
+      "cost": 87276.6,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 37.07,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "6c8008c7-b1b9-449b-92ce-f34087a8b91a",
+      "manual_pnl": null,
+      "name": "洋河股份",
+      "quantity": 600,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:06:09.347406+00:00",
+      "valuation": 22242
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 10169.059599999999,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 736.08,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "0e6a0a57-b4d0-4fb9-b029-74408d71d76c",
+      "manual_pnl": null,
+      "name": "纳指QQQ ",
+      "quantity": 17,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:12:24.898566+00:00",
+      "valuation": 12513.36
+    },
+    {
+      "cash_flows": null,
+      "category": "日股",
+      "cleared_config": null,
+      "cost": 4872.0328,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 18.0943,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "c2ad12e9-6d40-4d5c-b4e4-081a3401bf4a",
+      "manual_pnl": null,
+      "name": "易方达日经225指数基金（USD）",
+      "quantity": 389.14,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Fund",
+      "updated_at": "2026-10-14T14:48:11.389845+00:00",
+      "valuation": 7041.215902
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 5500.969995,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 38.75,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "cec6dce8-2a15-4582-b14b-0546bf3bb941",
+      "manual_pnl": null,
+      "name": "携程网",
+      "quantity": 93,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:06:50.773144+00:00",
+      "valuation": 3603.75
+    },
+    {
+      "cash_flows": null,
+      "category": "美股",
+      "cleared_config": null,
+      "cost": 1692.3600000000001,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 152.02,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "21fcc4e0-c34b-4f09-9911-eced813f5546",
+      "manual_pnl": null,
+      "name": "塔吉特",
+      "quantity": 16,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-10-14T14:07:14.492766+00:00",
+      "valuation": 2432.32
+    },
+    {
+      "cash_flows": null,
+      "category": "日股",
+      "cleared_config": null,
+      "cost": 11799.142899999999,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 53.69,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "463c152d-e154-4bce-8847-2c4c4bbc5d02",
+      "manual_pnl": null,
+      "name": "富达日本价值型基金（USD）",
+      "quantity": 269.52,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Fund",
+      "updated_at": "2026-10-14T14:09:36.598239+00:00",
+      "valuation": 14470.528799999998
+    },
+    {
+      "cash_flows": null,
+      "category": "A+H股",
+      "cleared_config": null,
+      "cost": 81181.13750999999,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 5.234,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "e9816d04-eb8f-4aef-93c7-02f565a936a1",
+      "manual_pnl": null,
+      "name": "景顺长城沪港深精选股票基金（定投中）",
+      "quantity": 21528.8,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Stock",
+      "updated_at": "2026-05-23T14:28:30.62029+00:00",
+      "valuation": 112681.7392
+    },
+    {
+      "cash_flows": null,
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 0,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 0,
+      "dca_config": null,
+      "history": [
+        {
+          "cnyValue": 63308,
+          "date": "1119",
+          "originalAmount": 63308,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 50988,
+          "date": "1122",
+          "originalAmount": 50988,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1127",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1207",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1216",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0107",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0114",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0117",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0123",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0204",
+          "originalAmount": 0,
+          "periodChange": 0
+        }
+      ],
+      "holding_action": null,
+      "id": "dad8b513-db78-4230-82c6-6ea53f35b463",
+      "manual_pnl": null,
+      "name": "余额宝",
+      "quantity": 0,
+      "status": "cleared",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-02-11T10:58:47.994431+00:00",
+      "valuation": 0
+    },
+    {
+      "cash_flows": null,
+      "category": "虚拟货币",
+      "cleared_config": null,
+      "cost": 58939.78075499999,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 16276.668,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "f0b22e56-f302-40b3-9ccd-a7aa2ab0620a",
+      "manual_pnl": null,
+      "name": "ETH",
+      "quantity": 3.1927999999999996,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Crypto",
+      "updated_at": "2026-10-14T14:23:25.752557+00:00",
+      "valuation": 51968.145590399996
+    },
+    {
+      "cash_flows": null,
+      "category": "虚拟货币",
+      "cleared_config": null,
+      "cost": 42633.8535512,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 549509,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "4ac61dee-7985-4381-95cb-f797950c4666",
+      "manual_pnl": null,
+      "name": "BTC",
+      "quantity": 0.07708,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Crypto",
+      "updated_at": "2026-10-14T14:24:06.090815+00:00",
+      "valuation": 42356.153719999995
+    },
+    {
+      "cash_flows": null,
+      "category": "黄金",
+      "cleared_config": null,
+      "cost": 20769.6,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 9.461,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "9cb54f35-08ff-4e98-9095-501c8f3472d9",
+      "manual_pnl": null,
+      "name": "黄金ETF",
+      "quantity": 2400,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Other",
+      "updated_at": "2026-05-23T14:35:08.858599+00:00",
+      "valuation": 22706.4
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": 7084,
+          "balance": 7084,
+          "date": "2026-02-04T16:00:00.000Z",
+          "description": "期初余额",
+          "id": "6fbdae2e-716f-48ce-9e04-d0a8a26be861"
+        },
+        {
+          "amount": 4304,
+          "balance": 11388,
+          "date": "2026-04-17T16:00:00.000Z",
+          "id": "a789ea35-f796-493e-99c2-c93baf5b554d"
+        },
+        {
+          "amount": 4420,
+          "balance": 15808,
+          "date": "2026-06-22T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "4b01d349-77e2-4ae2-b52a-769e52d6f28d"
+        },
+        {
+          "amount": -7348,
+          "balance": 8460,
+          "date": "2026-06-22T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "4a291d8a-af7f-43f8-bd4f-5edc3de0b796"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 8460,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 0,
+      "dca_config": null,
+      "history": [
+        {
+          "cnyValue": 0,
+          "date": "1119",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1122",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1127",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1207",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "1216",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0107",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0114",
+          "originalAmount": 0,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 7000,
+          "date": "0117",
+          "originalAmount": 0,
+          "periodChange": 7084
+        },
+        {
+          "cnyValue": 7084,
+          "date": "0123",
+          "originalAmount": 7000,
+          "periodChange": 0
+        },
+        {
+          "cnyValue": 0,
+          "date": "0204",
+          "originalAmount": 7084,
+          "periodChange": 0
+        }
+      ],
+      "holding_action": null,
+      "id": "95ff38af-0234-42ab-a3dc-ff592754de0b",
+      "manual_pnl": null,
+      "name": "民生香港",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-06-23T02:58:30.912674+00:00",
+      "valuation": 8460
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": 23008.49,
+          "balance": 23008.49,
+          "date": "2026-03-01T16:00:00.000Z",
+          "id": "e62edcea-335a-4381-aff2-6ae81550babb"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 23008.49,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "9d1a8973-8bf8-4647-8c42-8558c664a892",
+      "manual_pnl": null,
+      "name": "A股账户",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-03-02T14:26:16.751237+00:00",
+      "valuation": 23008.49
+    },
+    {
+      "cash_flows": null,
+      "category": "日股",
+      "cleared_config": null,
+      "cost": 0,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 1.828,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "a6dbf35d-95b9-4a75-8ed2-ec9342c53193",
+      "manual_pnl": null,
+      "name": "日本ETF",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Fund",
+      "updated_at": "2026-02-11T10:58:47.994431+00:00",
+      "valuation": 0
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": 5000,
+          "balance": 5000,
+          "date": "2026-02-11T12:26:31.886Z",
+          "id": "d272e2a9-e488-461b-9abc-ff4c84a92017"
+        },
+        {
+          "amount": 10000,
+          "balance": 15000,
+          "date": "2026-02-23T16:00:00.000Z",
+          "id": "db1cd3db-3a74-42c7-abd6-f8ad833d4395"
+        },
+        {
+          "amount": -3200,
+          "balance": 11800,
+          "date": "2026-02-23T16:00:00.000Z",
+          "id": "d3fa8395-d4c7-483d-bb22-bd5363b74422"
+        },
+        {
+          "amount": 170000,
+          "balance": 181800,
+          "date": "2026-02-25T16:00:00.000Z",
+          "id": "cfcf0427-ece1-4cb1-bd86-8a664c0f9811"
+        },
+        {
+          "amount": -3200,
+          "balance": 178600,
+          "date": "2026-03-01T16:00:00.000Z",
+          "id": "285a24d8-837f-4280-b7bb-6b40c5cd343c"
+        },
+        {
+          "amount": -1640.7399999999907,
+          "balance": 176959.26,
+          "date": "2026-03-27T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "83c68b1d-fefd-4122-b934-2998ca951fb3"
+        },
+        {
+          "amount": -26393.589999999997,
+          "balance": 150565.67,
+          "date": "2026-04-17T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "8055f7a4-49e3-4a6d-bef3-473e436a742b"
+        },
+        {
+          "amount": -6400,
+          "balance": 144165.67,
+          "date": "2026-05-22T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "dad04971-7197-4290-8b06-d9a32ab8eb4b"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 144165.67,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "ff17b1f7-9708-4c3e-9b56-2ed1c74ca914",
+      "manual_pnl": null,
+      "name": "邮政银行现金账户",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-05-23T14:33:45.774995+00:00",
+      "valuation": 144165.67
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": 4325,
+          "balance": 4325,
+          "date": "2026-03-01T16:00:00.000Z",
+          "id": "0dbabe1a-ab49-4698-913e-300692a5c47b"
+        },
+        {
+          "amount": -1615.4099999999999,
+          "balance": 2709.59,
+          "date": "2026-03-26T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "8e942499-469e-4c8a-ad6b-b8443d01aaa9"
+        },
+        {
+          "amount": -864.9000000000001,
+          "balance": 1844.69,
+          "date": "2026-03-29T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "62e55b6b-9880-4995-a273-439744c8ac59"
+        },
+        {
+          "amount": -1024.69,
+          "balance": 820,
+          "date": "2026-04-17T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "7c63a4a4-6e28-4123-bacd-da4097f5b8fb"
+        },
+        {
+          "amount": -646.06,
+          "balance": 173.94000000000005,
+          "date": "2026-06-21T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "ed95e105-3e65-49bf-b409-430e0108e343"
+        },
+        {
+          "amount": 7400,
+          "balance": 7573.9400000000005,
+          "date": "2026-06-22T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "ee61c9a2-fc53-4487-b30e-a35602bc05fa"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 7573.9400000000005,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "70358a15-6b2c-4efb-ab96-095354331542",
+      "manual_pnl": null,
+      "name": "美股账户",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-06-23T03:00:30.866414+00:00",
+      "valuation": 7573.9400000000005
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": -1034,
+          "balance": 0,
+          "date": "2026-02-09T07:37:37.232Z",
+          "id": "4be00f8f-f54d-44c4-bf57-4859e51601d5"
+        },
+        {
+          "amount": 467,
+          "balance": 467,
+          "date": "2026-02-09T09:35:09.817Z",
+          "id": "92939629-4eb7-414c-8962-e3cfda2c0132"
+        },
+        {
+          "amount": -467,
+          "balance": 0,
+          "date": "2026-02-09T09:35:29.103Z",
+          "id": "636f3a8c-7741-4f5b-ab72-e30a014037e1"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 0,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "USD",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "8819a1ff-6234-4e25-9115-956009da8007",
+      "manual_pnl": null,
+      "name": "USDT",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-02-11T10:58:47.994431+00:00",
+      "valuation": 0
+    },
+    {
+      "cash_flows": [
+        {
+          "amount": 32714.449800000002,
+          "balance": 32714.449800000002,
+          "date": "2026-02-04T16:00:00.000Z",
+          "description": "期初余额",
+          "id": "ad0faef0-194d-4a71-b648-d2b07ebbedac"
+        },
+        {
+          "amount": -404.44980000000214,
+          "balance": 32310,
+          "date": "2026-04-17T16:00:00.000Z",
+          "description": "系统余额校准",
+          "id": "ccbc65da-8bdb-4d52-8f6c-24e9b873163a"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 32310,
+      "created_at": "2026-02-05T11:53:33.288459+00:00",
+      "currency": "CNY",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "9d1e6729-f789-4730-b980-1e4185178d1d",
+      "manual_pnl": null,
+      "name": "港股账户（HKD）",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-04-18T07:23:56.254356+00:00",
+      "valuation": 32310
+    }
+  ],
+  "fundingInflows": [
+    {
+      "amount": 15000,
+      "created_at": "2026-02-05T15:10:35.724513+00:00",
+      "currency": "CNY",
+      "date": "2025-12-18T16:00:00+00:00",
+      "description": "转入买USDT",
+      "id": "6dbd19be-2fa0-4fe3-ade2-28f9ee6d7ef4",
+      "reason": null,
+      "source": "工资",
+      "type": "inflow"
+    },
+    {
+      "amount": 122252,
+      "created_at": "2026-02-05T15:19:27.293085+00:00",
+      "currency": "CNY",
+      "date": "2026-01-05T16:00:00+00:00",
+      "description": "A股5W，剩余美股转出，买入第二年香港保险",
+      "id": "ea237631-f0ff-4ba3-92e8-0fa3ea459acc",
+      "reason": "投资转出",
+      "source": null,
+      "type": "outflow"
+    },
+    {
+      "amount": 30030,
+      "created_at": "2026-02-05T15:20:17.157963+00:00",
+      "currency": "CNY",
+      "date": "2026-01-29T16:00:00+00:00",
+      "description": "买USDT",
+      "id": "3bbb2fa2-b8bc-4c36-955c-8c765dc23387",
+      "reason": null,
+      "source": "工资",
+      "type": "inflow"
+    },
+    {
+      "amount": 19970,
+      "created_at": "2026-02-05T15:20:53.637942+00:00",
+      "currency": "CNY",
+      "date": "2026-01-29T16:00:00+00:00",
+      "description": "家庭基金卡转出买USDT",
+      "id": "6f314bcb-4cf8-4fd0-bd2f-550e68794334",
+      "reason": null,
+      "source": "配偶",
+      "type": "inflow"
+    },
+    {
+      "amount": 5000,
+      "created_at": "2026-02-11T12:26:06.238621+00:00",
+      "currency": "CNY",
+      "date": "2026-02-11T12:25:09.615+00:00",
+      "description": "邮政卡余额告急从工资转入",
+      "id": "45bca368-8c8c-4829-8bff-607f3aa5bc12",
+      "reason": null,
+      "source": "工资",
+      "type": "inflow"
+    },
+    {
+      "amount": 9198,
+      "created_at": "2026-04-18T07:43:36.941582+00:00",
+      "currency": "CNY",
+      "date": "2026-04-10T16:00:00+00:00",
+      "description": "电脑退款后换成美金打入民生香港账户",
+      "id": "581b183b-6d17-470f-987f-6c68497b2baf",
+      "reason": null,
+      "source": "工资",
+      "type": "inflow"
+    }
+  ],
+  "insurances": [],
+  "settings": {
+    "customExchangeRates": {
+      "HKD": 0.8705,
+      "JPY": 0.043,
+      "USD": 6.7
+    },
+    "lastSnapshotDate": "2026-12-10"
+  }
+}
