@@ -190,3 +190,46 @@ export const insurancePolicies = mysqlTable("insurance_policies", {
 
 export type InsurancePolicy = typeof insurancePolicies.$inferSelect;
 export type InsertInsurancePolicy = typeof insurancePolicies.$inferInsert;
+
+// ==================== 家庭房产与重点开支 ====================
+
+/** Real Estate - 家庭房产 */
+export const realEstate = mysqlTable("real_estate", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 128 }).notNull(),
+  propertyType: varchar("propertyType", { length: 32 }).default("住宅").notNull(),
+  address: varchar("address", { length: 256 }),
+  area: decimal("area", { precision: 10, scale: 2 }),
+  purchaseDate: date("purchaseDate"),
+  purchasePrice: decimal("purchasePrice", { precision: 18, scale: 2 }),
+  currentValue: decimal("currentValue", { precision: 18, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 8 }).default("CNY").notNull(),
+  ownership: varchar("ownership", { length: 128 }),
+  loanBalance: decimal("loanBalance", { precision: 18, scale: 2 }),
+  monthlyPayment: decimal("monthlyPayment", { precision: 18, scale: 2 }),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type RealEstate = typeof realEstate.$inferSelect;
+export type InsertRealEstate = typeof realEstate.$inferInsert;
+
+/** Major Expenses - 家庭重点开支流水 */
+export const majorExpenses = mysqlTable("major_expenses", {
+  id: int("id").autoincrement().primaryKey(),
+  expenseDate: date("expenseDate").notNull(),
+  title: varchar("title", { length: 128 }).notNull(),
+  category: varchar("category", { length: 32 }).notNull(),
+  amount: decimal("amount", { precision: 18, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 8 }).default("CNY").notNull(),
+  paymentMethod: varchar("paymentMethod", { length: 64 }),
+  familyMember: varchar("familyMember", { length: 64 }),
+  isRecurring: boolean("isRecurring").default(false).notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type MajorExpense = typeof majorExpenses.$inferSelect;
+export type InsertMajorExpense = typeof majorExpenses.$inferInsert;

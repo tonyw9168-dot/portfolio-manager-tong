@@ -213,7 +213,7 @@ export function DataOperationButtons({
     <div className="flex items-center gap-2">
       {showAdd && onAdd && (
         <Button
-          size={size}
+          size={size === "md" ? "default" : size}
           variant="outline"
           onClick={onAdd}
           className="gap-2"
@@ -224,7 +224,7 @@ export function DataOperationButtons({
       )}
       {showEdit && onEdit && (
         <Button
-          size={size}
+          size={size === "md" ? "default" : size}
           variant="outline"
           onClick={onEdit}
           className="gap-2"
@@ -235,7 +235,7 @@ export function DataOperationButtons({
       )}
       {showDelete && onDelete && (
         <Button
-          size={size}
+          size={size === "md" ? "default" : size}
           variant="outline"
           onClick={onDelete}
           className="gap-2 text-destructive hover:text-destructive"

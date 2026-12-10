@@ -14,7 +14,9 @@ import {
   Target,
   History,
   Sparkles,
-  Shield
+  Shield,
+  House,
+  ReceiptText
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuthContext } from "@/contexts/AuthContext";
@@ -26,18 +28,21 @@ interface LayoutProps {
 }
 
 const navItems = [
-  { href: "/", label: "仪表板", icon: LayoutDashboard, mobileLabel: "概览" },
+  { href: "/", label: "主站备份", icon: Shield, mobileLabel: "备份" },
+  { href: "/portfolio", label: "投资快照", icon: LayoutDashboard, mobileLabel: "快照" },
   { href: "/asset-analysis", label: "资产分析", icon: Wallet, mobileLabel: "资产" },
   { href: "/performance-analysis", label: "收益分析", icon: BarChart3, mobileLabel: "收益" },
   { href: "/portfolio-planning", label: "配置规划", icon: Target, mobileLabel: "规划" },
   { href: "/cashflow", label: "现金流量", icon: ArrowLeftRight, mobileLabel: "流量" },
   { href: "/insurance", label: "家庭保险", icon: Shield, mobileLabel: "保险" },
+  { href: "/real-estate", label: "房产管理", icon: House, mobileLabel: "房产" },
+  { href: "/expenses", label: "重点开支", icon: ReceiptText, mobileLabel: "开支" },
   { href: "/settings", label: "设置", icon: Settings, mobileLabel: "设置" },
 ];
 
 // 移动端底部导航只显示主要功能
 const mobileNavItems = [
-  { href: "/", label: "概览", icon: LayoutDashboard },
+  { href: "/", label: "备份", icon: Shield },
   { href: "/asset-analysis", label: "资产", icon: Wallet },
   { href: "/insurance", label: "保险", icon: Shield },
   { href: "/performance-analysis", label: "收益", icon: BarChart3 },
@@ -105,7 +110,7 @@ export default function Layout({ children }: LayoutProps) {
       <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between bg-card/95 backdrop-blur border-b border-border px-4 py-3 safe-area-top">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-primary" />
-          <span className="font-semibold text-foreground">投资组合</span>
+          <span className="font-semibold text-foreground">FamilyWealth 备份</span>
         </div>
         <button
           onClick={() => setMobileMenuOpen(true)}
@@ -185,7 +190,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="flex items-center justify-around px-2 py-1">
           {mobileNavItems.map((item) => {
             const isActive = item.href === "/settings" 
-              ? ["/settings", "/cashflow"].includes(location)
+              ? ["/settings", "/cashflow", "/real-estate", "/expenses"].includes(location)
               : location === item.href;
             
             if (item.href === "/settings") {
