@@ -31,6 +31,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { trpc } from "@/lib/trpc";
+import { getLocalDateInput } from "@/lib/date";
 import { Plus, ArrowUpRight, ArrowDownLeft, Trash2, Edit2, MoreVertical } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -66,7 +67,7 @@ export default function CashFlowEnhanced() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedFlow, setSelectedFlow] = useState<any>(null);
   const [formData, setFormData] = useState({
-    flowDate: new Date().toISOString().split("T")[0],
+    flowDate: getLocalDateInput(),
     flowType: "inflow" as "inflow" | "outflow",
     sourceAccount: "",
     targetAccount: "",
@@ -93,7 +94,7 @@ export default function CashFlowEnhanced() {
       setIsEditMode(true);
       setSelectedFlow(flow);
       setFormData({
-        flowDate: flow.flowDate,
+        flowDate: new Date(flow.flowDate).toISOString().split("T")[0],
         flowType: flow.flowType,
         sourceAccount: flow.sourceAccount || "",
         targetAccount: flow.targetAccount || "",
@@ -106,7 +107,7 @@ export default function CashFlowEnhanced() {
       setIsEditMode(false);
       setSelectedFlow(null);
       setFormData({
-        flowDate: new Date().toISOString().split("T")[0],
+        flowDate: getLocalDateInput(),
         flowType: "inflow",
         sourceAccount: "",
         targetAccount: "",
@@ -146,9 +147,9 @@ export default function CashFlowEnhanced() {
           sourceAccount: formData.sourceAccount,
           targetAccount: formData.targetAccount,
           assetName: formData.assetName,
-          originalAmount: originalAmount,
+          originalAmount: originalAmount.toString(),
           currency: formData.currency,
-          cnyAmount: cnyAmount,
+          cnyAmount: cnyAmount.toString(),
           description: formData.description,
         });
         toast.success("现金流更新成功");
@@ -161,9 +162,9 @@ export default function CashFlowEnhanced() {
           sourceAccount: formData.sourceAccount,
           targetAccount: formData.targetAccount,
           assetName: formData.assetName,
-          originalAmount: originalAmount,
+          originalAmount: originalAmount.toString(),
           currency: formData.currency,
-          cnyAmount: cnyAmount,
+          cnyAmount: cnyAmount.toString(),
           description: formData.description,
         });
         toast.success("现金流添加成功");
