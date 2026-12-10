@@ -1,4 +1,5 @@
 import { COOKIE_NAME } from "@shared/const";
+import type { InsertMajorExpense, InsertRealEstate, MajorExpenseDTO, RealEstateDTO } from "@shared/types";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
@@ -18,14 +19,16 @@ import {
   getAllAssets, getAssetsByCategory, upsertAsset, getAssetByNameAndCategory, getAssetById, deleteAsset, updateAsset,
   getAllSnapshots, upsertSnapshot, getSnapshotByLabel,
   getAssetValues, upsertAssetValue,
-  getAllCashFlows, addCashFlow, deleteCashFlow,
+  getAllCashFlows, addCashFlow, updateCashFlow, deleteCashFlow,
   getAllExchangeRates, getLatestExchangeRate, upsertExchangeRate,
   getAllPortfolioSummaries, upsertPortfolioSummary,
   clearAllData,
   // Insurance related functions
   getAllFamilyMembers, getFamilyMemberById, addFamilyMember, updateFamilyMember, deleteFamilyMember,
   getAllInsurancePolicies, getInsurancePolicyById, getInsurancePoliciesByMember, getInsurancePoliciesByType,
-  addInsurancePolicy, updateInsurancePolicy, deleteInsurancePolicy
+  addInsurancePolicy, updateInsurancePolicy, deleteInsurancePolicy,
+  getAllRealEstate, addRealEstate, updateRealEstate, deleteRealEstate,
+  getAllMajorExpenses, addMajorExpense, updateMajorExpense, deleteMajorExpense
 } from "./db";
 
 // Password for access control
@@ -33,6 +36,103 @@ const ACCESS_PASSWORD = "portfolio2026";
 
 // Verify password procedure
 const verifyPassword = publicProcedure.input(z.object({ password: z.string() }));
+
+const realEstateFields = z.object({
+  name: z.string().trim().min(1),
+  propertyType: z.string().trim().min(1).default("住宅"),
+  address: z.string().optional(),
+  area: z.string().optional(),
+  purchaseDate: z.string().optional(),
+  purchasePrice: z.string().optional(),
+  currentValue: z.string(),
+  currency: z.string().default("CNY"),
+  ownership: z.string().optional(),
+  loanBalance: z.string().optional(),
+  monthlyPayment: z.string().optional(),
+  notes: z.string().optional(),
+});
+
+const majorExpenseFields = z.object({
+  expenseDate: z.string().min(1),
+  title: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  amount: z.string(),
+  currency: z.string().default("CNY"),
+  paymentMethod: z.string().optional(),
+  familyMember: z.string().optional(),
+  isRecurring: z.boolean().default(false),
+  notes: z.string().optional(),
+});
+
+function toDateString(value: Date | string | null | undefined) {
+  if (!value) return undefined;
+  if (value instanceof Date) return value.toISOString().split("T")[0];
+  return value.split("T")[0];
+}
+
+function toRealEstateDTO(property: any): RealEstateDTO {
+  return {
+    id: property.id,
+    name: property.name,
+    propertyType: property.propertyType,
+    address: property.address ?? undefined,
+    area: property.area?.toString() ?? undefined,
+    purchaseDate: toDateString(property.purchaseDate),
+    purchasePrice: property.purchasePrice?.toString() ?? undefined,
+    currentValue: property.currentValue.toString(),
+    currency: property.currency,
+    ownership: property.ownership ?? undefined,
+    loanBalance: property.loanBalance?.toString() ?? undefined,
+    monthlyPayment: property.monthlyPayment?.toString() ?? undefined,
+    notes: property.notes ?? undefined,
+  };
+}
+
+function toMajorExpenseDTO(expense: any): MajorExpenseDTO {
+  return {
+    id: expense.id,
+    expenseDate: toDateString(expense.expenseDate) || "",
+    title: expense.title,
+    category: expense.category,
+    amount: expense.amount.toString(),
+    currency: expense.currency,
+    paymentMethod: expense.paymentMethod ?? undefined,
+    familyMember: expense.familyMember ?? undefined,
+    isRecurring: Boolean(expense.isRecurring),
+    notes: expense.notes ?? undefined,
+  };
+}
+
+function realEstateValues(input: z.infer<typeof realEstateFields> | Partial<z.infer<typeof realEstateFields>>) {
+  return {
+    name: input.name,
+    propertyType: input.propertyType,
+    address: input.address || undefined,
+    area: input.area || undefined,
+    purchaseDate: input.purchaseDate ? new Date(input.purchaseDate) : undefined,
+    purchasePrice: input.purchasePrice || undefined,
+    currentValue: input.currentValue,
+    currency: input.currency,
+    ownership: input.ownership || undefined,
+    loanBalance: input.loanBalance || undefined,
+    monthlyPayment: input.monthlyPayment || undefined,
+    notes: input.notes || undefined,
+  };
+}
+
+function majorExpenseValues(input: z.infer<typeof majorExpenseFields> | Partial<z.infer<typeof majorExpenseFields>>) {
+  return {
+    expenseDate: input.expenseDate ? new Date(input.expenseDate) : undefined,
+    title: input.title,
+    category: input.category,
+    amount: input.amount,
+    currency: input.currency,
+    paymentMethod: input.paymentMethod || undefined,
+    familyMember: input.familyMember || undefined,
+    isRecurring: input.isRecurring,
+    notes: input.notes || undefined,
+  };
+}
 
 export const appRouter = router({
   system: systemRouter,
@@ -174,6 +274,33 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         await addCashFlow({
           flowDate: new Date(input.flowDate),
+          flowType: input.flowType,
+          sourceAccount: input.sourceAccount,
+          targetAccount: input.targetAccount,
+          assetName: input.assetName,
+          originalAmount: input.originalAmount,
+          currency: input.currency,
+          cnyAmount: input.cnyAmount,
+          description: input.description,
+        });
+        return { success: true };
+      }),
+    update: publicProcedure
+      .input(z.object({
+        id: z.number(),
+        flowDate: z.string().optional(),
+        flowType: z.enum(["inflow", "outflow"]).optional(),
+        sourceAccount: z.string().optional(),
+        targetAccount: z.string().optional(),
+        assetName: z.string().optional(),
+        originalAmount: z.string().optional(),
+        currency: z.string().optional(),
+        cnyAmount: z.string().optional(),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await updateCashFlow(input.id, {
+          flowDate: input.flowDate ? new Date(input.flowDate) : undefined,
           flowType: input.flowType,
           sourceAccount: input.sourceAccount,
           targetAccount: input.targetAccount,
@@ -1144,7 +1271,7 @@ export const appRouter = router({
           '类别',
           `期初价值(${currencySymbol})`,
           `期末价值(${currencySymbol})`,
-          `涨跌额(${currencySymbol})`,
+          '涨跌额',
           '涨跌幅(%)',
           '原始币种',
         ];
@@ -1559,6 +1686,58 @@ export const appRouter = router({
           console.error("Import insurance error:", error);
           return { success: false, message: `导入失败: ${error}` };
         }
+      }),
+  }),
+
+  // Real Estate
+  realEstate: router({
+    list: publicProcedure.query(async (): Promise<RealEstateDTO[]> => {
+      const properties = await getAllRealEstate();
+      return properties.map(toRealEstateDTO);
+    }),
+    add: publicProcedure
+      .input(realEstateFields)
+      .mutation(async ({ input }) => {
+        const id = await addRealEstate(realEstateValues(input) as InsertRealEstate);
+        return { success: true, id };
+      }),
+    update: publicProcedure
+      .input(realEstateFields.partial().extend({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await updateRealEstate(input.id, realEstateValues(input));
+        return { success: true };
+      }),
+    delete: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await deleteRealEstate(input.id);
+        return { success: true };
+      }),
+  }),
+
+  // Family Major Expenses
+  majorExpenses: router({
+    list: publicProcedure.query(async (): Promise<MajorExpenseDTO[]> => {
+      const expenses = await getAllMajorExpenses();
+      return expenses.map(toMajorExpenseDTO);
+    }),
+    add: publicProcedure
+      .input(majorExpenseFields)
+      .mutation(async ({ input }) => {
+        const id = await addMajorExpense(majorExpenseValues(input) as InsertMajorExpense);
+        return { success: true, id };
+      }),
+    update: publicProcedure
+      .input(majorExpenseFields.partial().extend({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await updateMajorExpense(input.id, majorExpenseValues(input));
+        return { success: true };
+      }),
+    delete: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await deleteMajorExpense(input.id);
+        return { success: true };
       }),
   }),
 });
