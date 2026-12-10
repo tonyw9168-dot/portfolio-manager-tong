@@ -54,8 +54,13 @@ const assetValues = sourceAssets.map((asset, index) => ({
   cnyValue: cnyValue(asset.valuation, asset.currency).toFixed(2),
   changeFromPrevious: "0",
 }));
+const roundedCnyValue = (value, currency) => Number(cnyValue(value, currency).toFixed(2));
 const totalValue = assetValues.reduce((sum, value) => sum + Number(value.cnyValue), 0);
-const totalCost = sourceAssets.reduce((sum, asset) => sum + cnyValue(asset.cost, asset.currency), 0);
+const totalCost = sourceAssets.reduce((sum, asset) => asset.cost === null || asset.cost === undefined ? sum : sum + roundedCnyValue(asset.cost, asset.currency), 0);
+const totalProfit = sourceAssets.reduce((sum, asset) => asset.cost === null || asset.cost === undefined
+  ? sum
+  : sum + roundedCnyValue(asset.valuation, asset.currency) - roundedCnyValue(asset.cost, asset.currency), 0);
+const unknownCostAssetCount = sourceAssets.filter((asset) => asset.cost === null || asset.cost === undefined).length;
 for (const value of assetValues) {
   value.currentRatio = totalValue > 0 ? (Number(value.cnyValue) / totalValue).toFixed(6) : "0";
 }
@@ -102,8 +107,8 @@ const localData = {
     changeFromPrevious: "0",
     changeFromTwoPrevious: "0",
   }],
-  familyMembers: [],
-  insurancePolicies: [],
+  familyMembers: existing.familyMembers || [],
+  insurancePolicies: existing.insurancePolicies || [],
   realEstate: existing.realEstate || [],
   majorExpenses: existing.majorExpenses || [],
   nextIds: {
@@ -114,8 +119,8 @@ const localData = {
     cashFlows: cashFlows.length + 1,
     exchangeRates: exchangeRates.length + 1,
     portfolioSummary: 2,
-    familyMembers: 1,
-    insurancePolicies: 1,
+    familyMembers: (existing.familyMembers?.length || 0) + 1,
+    insurancePolicies: (existing.insurancePolicies?.length || 0) + 1,
     realEstate: (existing.realEstate?.length || 0) + 1,
     majorExpenses: (existing.majorExpenses?.length || 0) + 1,
   },
@@ -131,7 +136,8 @@ const backup = {
     insuranceCount: sourceInsurances.length,
     totalValueCny: Number(totalValue.toFixed(2)),
     totalCostCny: Number(totalCost.toFixed(2)),
-    totalProfitCny: Number((totalValue - totalCost).toFixed(2)),
+    totalProfitCny: Number(totalProfit.toFixed(2)),
+    unknownCostAssetCount,
     targetRatios,
   },
   assets: sourceAssets,
