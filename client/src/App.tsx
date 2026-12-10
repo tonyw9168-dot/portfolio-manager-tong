@@ -17,6 +17,9 @@ import ProfitLossDetail from "./pages/ProfitLossDetail";
 import PerformanceReport from "./pages/PerformanceReport";
 import Forecast from "./pages/Forecast";
 import Insurance from "./pages/Insurance";
+import RealEstate from "./pages/RealEstate";
+import MajorExpenses from "./pages/MajorExpenses";
+import FamilyWealthBackup from "./pages/FamilyWealthBackup";
 import { AuthProvider, useAuthContext } from "./contexts/AuthContext";
 import { CurrencyProvider } from "./contexts/CurrencyContext";
 
@@ -51,7 +54,8 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={() => <ProtectedRoute component={Dashboard} />} />
+      <Route path="/" component={() => <ProtectedRoute component={FamilyWealthBackup} />} />
+      <Route path="/portfolio" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/holdings" component={() => <ProtectedRoute component={Holdings} />} />
       <Route path="/analysis" component={() => <ProtectedRoute component={Analysis} />} />
       <Route path="/history" component={() => <ProtectedRoute component={History} />} />
@@ -62,6 +66,8 @@ function Router() {
       <Route path="/forecast" component={() => <ProtectedRoute component={Forecast} />} />
       <Route path="/cashflow" component={() => <ProtectedRoute component={CashFlow} />} />
       <Route path="/insurance" component={() => <ProtectedRoute component={Insurance} />} />
+      <Route path="/real-estate" component={() => <ProtectedRoute component={RealEstate} />} />
+      <Route path="/expenses" component={() => <ProtectedRoute component={MajorExpenses} />} />
       <Route path="/settings" component={() => <ProtectedRoute component={Settings} />} />
       
       {/* Phase 1 重设计：新的合并路由 */}

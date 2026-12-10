@@ -50,14 +50,18 @@ async function startServer() {
     serveStatic(app);
   }
 
-  const preferredPort = parseInt(process.env.PORT || "3000");
+  const portArgIndex = process.argv.indexOf("--port");
+  const cliPort = portArgIndex >= 0 ? process.argv[portArgIndex + 1] : undefined;
+  const hostArgIndex = process.argv.indexOf("--host");
+  const cliHost = hostArgIndex >= 0 ? process.argv[hostArgIndex + 1] : undefined;
+  const preferredPort = parseInt(cliPort || process.env.PORT || "3000");
   const port = await findAvailablePort(preferredPort);
 
   if (port !== preferredPort) {
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
   }
 
-  server.listen(port, () => {
+  server.listen(port, cliHost || "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
 }
