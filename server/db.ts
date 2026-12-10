@@ -11,14 +11,18 @@ import {
   exchangeRates, InsertExchangeRate,
   portfolioSummary, InsertPortfolioSummary,
   familyMembers, InsertFamilyMember,
-  insurancePolicies, InsertInsurancePolicy
+  insurancePolicies, InsertInsurancePolicy,
+  realEstate, InsertRealEstate,
+  majorExpenses, InsertMajorExpense
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 import * as fs from 'fs';
 import * as path from 'path';
 
 // ============ Local Storage Implementation ============
-const DATA_FILE = path.join(process.cwd(), 'data.json');
+const DATA_FILE = process.env.DATA_FILE
+  ? path.resolve(process.env.DATA_FILE)
+  : path.join(process.cwd(), 'data.json');
 
 interface LocalData {
   categories: Array<{ id: number; name: string; suggestedRatio?: string; sortOrder: number }>;
@@ -49,6 +53,33 @@ interface LocalData {
     status: string;
     notes?: string;
   }>;
+  realEstate: Array<{
+    id: number;
+    name: string;
+    propertyType: string;
+    address?: string;
+    area?: string;
+    purchaseDate?: Date;
+    purchasePrice?: string;
+    currentValue: string;
+    currency: string;
+    ownership?: string;
+    loanBalance?: string;
+    monthlyPayment?: string;
+    notes?: string;
+  }>;
+  majorExpenses: Array<{
+    id: number;
+    expenseDate: Date;
+    title: string;
+    category: string;
+    amount: string;
+    currency: string;
+    paymentMethod?: string;
+    familyMember?: string;
+    isRecurring: boolean;
+    notes?: string;
+  }>;
   nextIds: { 
     categories: number; 
     assets: number; 
@@ -59,6 +90,8 @@ interface LocalData {
     portfolioSummary: number;
     familyMembers: number;
     insurancePolicies: number;
+    realEstate: number;
+    majorExpenses: number;
   };
 }
 
@@ -72,6 +105,8 @@ let localData: LocalData = {
   portfolioSummary: [],
   familyMembers: [],
   insurancePolicies: [],
+  realEstate: [],
+  majorExpenses: [],
   nextIds: { 
     categories: 1, 
     assets: 1, 
@@ -81,7 +116,9 @@ let localData: LocalData = {
     exchangeRates: 1, 
     portfolioSummary: 1,
     familyMembers: 1,
-    insurancePolicies: 1
+    insurancePolicies: 1,
+    realEstate: 1,
+    majorExpenses: 1
   }
 };
 
@@ -109,6 +146,14 @@ function loadLocalData() {
           expiryDate: p.expiryDate ? new Date(p.expiryDate) : undefined
         }));
       }
+      localData.realEstate = (localData.realEstate || []).map(property => ({
+        ...property,
+        purchaseDate: property.purchaseDate ? new Date(property.purchaseDate) : undefined,
+      }));
+      localData.majorExpenses = (localData.majorExpenses || []).map(expense => ({
+        ...expense,
+        expenseDate: new Date(expense.expenseDate),
+      }));
     }
   } catch (error) {
     console.warn("[LocalStorage] Failed to load data:", error);
@@ -569,6 +614,22 @@ export async function addCashFlow(flow: InsertCashFlow) {
   saveLocalData();
 }
 
+export async function updateCashFlow(id: number, flow: Partial<InsertCashFlow>) {
+  const db = await getDb();
+  if (db) {
+    await db.update(cashFlows).set(flow).where(eq(cashFlows.id, id));
+    return;
+  }
+  const existing = localData.cashFlows.find(item => item.id === id);
+  if (existing) {
+    Object.assign(existing, flow);
+    if (flow.cnyAmount !== undefined && flow.cnyAmount !== null) {
+      existing.amount = flow.cnyAmount;
+    }
+    saveLocalData();
+  }
+}
+
 export async function deleteCashFlow(id: number) {
   const db = await getDb();
   if (db) {
@@ -738,6 +799,8 @@ export async function clearAllData() {
     portfolioSummary: [],
     familyMembers: localData.familyMembers || [],
     insurancePolicies: localData.insurancePolicies || [],
+    realEstate: localData.realEstate || [],
+    majorExpenses: localData.majorExpenses || [],
     nextIds: { 
       categories: 1, 
       assets: 1, 
@@ -747,7 +810,9 @@ export async function clearAllData() {
       exchangeRates: 1, 
       portfolioSummary: 1,
       familyMembers: localData.nextIds.familyMembers || 1,
-      insurancePolicies: localData.nextIds.insurancePolicies || 1
+      insurancePolicies: localData.nextIds.insurancePolicies || 1,
+      realEstate: localData.nextIds.realEstate || 1,
+      majorExpenses: localData.nextIds.majorExpenses || 1
     }
   };
   saveLocalData();
@@ -852,7 +917,8 @@ export async function getInsurancePolicyById(id: number) {
 export async function getInsurancePoliciesByMember(memberId: number) {
   const db = await getDb();
   if (db) {
-    return db.select().from(insurancePolicies).where(eq(insurancePolicies.insuredMemberId, memberId));
+    const result = await db.select().from(insurancePolicies).where(eq(insurancePolicies.insuredMemberId, memberId));
+    return result;
   }
   // Use local storage
   return localData.insurancePolicies?.filter(p => p.insuredMemberId === memberId) || [];
@@ -861,7 +927,8 @@ export async function getInsurancePoliciesByMember(memberId: number) {
 export async function getInsurancePoliciesByType(insuranceType: string) {
   const db = await getDb();
   if (db) {
-    return db.select().from(insurancePolicies).where(eq(insurancePolicies.insuranceType, insuranceType));
+    const result = await db.select().from(insurancePolicies).where(eq(insurancePolicies.insuranceType, insuranceType));
+    return result;
   }
   // Use local storage
   return localData.insurancePolicies?.filter(p => p.insuranceType === insuranceType) || [];
@@ -944,3 +1011,121 @@ export async function deleteInsurancePolicy(id: number) {
   }
 }
 
+// ============ Real Estate Functions ============
+export async function getAllRealEstate() {
+  const db = await getDb();
+  if (db) {
+    return db.select().from(realEstate).orderBy(asc(realEstate.name));
+  }
+  return [...(localData.realEstate || [])].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function addRealEstate(property: InsertRealEstate): Promise<number> {
+  const db = await getDb();
+  if (db) {
+    const result = await db.insert(realEstate).values(property);
+    return result[0].insertId;
+  }
+  if (!localData.realEstate) localData.realEstate = [];
+  if (!localData.nextIds.realEstate) localData.nextIds.realEstate = 1;
+  const id = localData.nextIds.realEstate++;
+  localData.realEstate.push({
+    id,
+    name: property.name,
+    propertyType: property.propertyType ?? "住宅",
+    address: property.address ?? undefined,
+    area: property.area ?? undefined,
+    purchaseDate: property.purchaseDate ?? undefined,
+    purchasePrice: property.purchasePrice ?? undefined,
+    currentValue: property.currentValue,
+    currency: property.currency ?? "CNY",
+    ownership: property.ownership ?? undefined,
+    loanBalance: property.loanBalance ?? undefined,
+    monthlyPayment: property.monthlyPayment ?? undefined,
+    notes: property.notes ?? undefined,
+  });
+  saveLocalData();
+  return id;
+}
+
+export async function updateRealEstate(id: number, property: Partial<InsertRealEstate>) {
+  const db = await getDb();
+  if (db) {
+    await db.update(realEstate).set(property).where(eq(realEstate.id, id));
+    return;
+  }
+  const existing = localData.realEstate?.find(item => item.id === id);
+  if (existing) {
+    Object.assign(existing, property);
+    saveLocalData();
+  }
+}
+
+export async function deleteRealEstate(id: number) {
+  const db = await getDb();
+  if (db) {
+    await db.delete(realEstate).where(eq(realEstate.id, id));
+    return;
+  }
+  localData.realEstate = (localData.realEstate || []).filter(item => item.id !== id);
+  saveLocalData();
+}
+
+// ============ Major Expense Functions ============
+export async function getAllMajorExpenses() {
+  const db = await getDb();
+  if (db) {
+    return db.select().from(majorExpenses).orderBy(desc(majorExpenses.expenseDate));
+  }
+  return [...(localData.majorExpenses || [])].sort(
+    (a, b) => new Date(b.expenseDate).getTime() - new Date(a.expenseDate).getTime()
+  );
+}
+
+export async function addMajorExpense(expense: InsertMajorExpense): Promise<number> {
+  const db = await getDb();
+  if (db) {
+    const result = await db.insert(majorExpenses).values(expense);
+    return result[0].insertId;
+  }
+  if (!localData.majorExpenses) localData.majorExpenses = [];
+  if (!localData.nextIds.majorExpenses) localData.nextIds.majorExpenses = 1;
+  const id = localData.nextIds.majorExpenses++;
+  localData.majorExpenses.push({
+    id,
+    expenseDate: expense.expenseDate,
+    title: expense.title,
+    category: expense.category,
+    amount: expense.amount,
+    currency: expense.currency ?? "CNY",
+    paymentMethod: expense.paymentMethod ?? undefined,
+    familyMember: expense.familyMember ?? undefined,
+    isRecurring: expense.isRecurring ?? false,
+    notes: expense.notes ?? undefined,
+  });
+  saveLocalData();
+  return id;
+}
+
+export async function updateMajorExpense(id: number, expense: Partial<InsertMajorExpense>) {
+  const db = await getDb();
+  if (db) {
+    await db.update(majorExpenses).set(expense).where(eq(majorExpenses.id, id));
+    return;
+  }
+  const existing = localData.majorExpenses?.find(item => item.id === id);
+  if (existing) {
+    Object.assign(existing, expense);
+    saveLocalData();
+  }
+}
+
+export async function deleteMajorExpense(id: number) {
+  const db = await getDb();
+  if (db) {
+    await db.delete(majorExpenses).where(eq(majorExpenses.id, id));
+    return;
+  }
+  localData.majorExpenses = (localData.majorExpenses || []).filter(item => item.id !== id);
+  saveLocalData();
+}
