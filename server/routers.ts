@@ -1271,7 +1271,7 @@ export const appRouter = router({
           '类别',
           `期初价值(${currencySymbol})`,
           `期末价值(${currencySymbol})`,
-          '涨跌额',
+          `涨跌额(${currencySymbol})`,
           '涨跌幅(%)',
           '原始币种',
         ];

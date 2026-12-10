@@ -917,8 +917,7 @@ export async function getInsurancePolicyById(id: number) {
 export async function getInsurancePoliciesByMember(memberId: number) {
   const db = await getDb();
   if (db) {
-    const result = await db.select().from(insurancePolicies).where(eq(insurancePolicies.insuredMemberId, memberId));
-    return result;
+    return db.select().from(insurancePolicies).where(eq(insurancePolicies.insuredMemberId, memberId));
   }
   // Use local storage
   return localData.insurancePolicies?.filter(p => p.insuredMemberId === memberId) || [];
@@ -927,8 +926,7 @@ export async function getInsurancePoliciesByMember(memberId: number) {
 export async function getInsurancePoliciesByType(insuranceType: string) {
   const db = await getDb();
   if (db) {
-    const result = await db.select().from(insurancePolicies).where(eq(insurancePolicies.insuranceType, insuranceType));
-    return result;
+    return db.select().from(insurancePolicies).where(eq(insurancePolicies.insuranceType, insuranceType));
   }
   // Use local storage
   return localData.insurancePolicies?.filter(p => p.insuranceType === insuranceType) || [];
@@ -1129,3 +1127,4 @@ export async function deleteMajorExpense(id: number) {
   localData.majorExpenses = (localData.majorExpenses || []).filter(item => item.id !== id);
   saveLocalData();
 }
+
