@@ -55,6 +55,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={() => <ProtectedRoute component={FamilyWealthBackup} />} />
+      <Route path="/assets" component={() => <ProtectedRoute component={FamilyWealthBackup} />} />
+      <Route path="/funding" component={() => <ProtectedRoute component={FamilyWealthBackup} />} />
+      <Route path="/import" component={() => <ProtectedRoute component={FamilyWealthBackup} />} />
       <Route path="/portfolio" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/holdings" component={() => <ProtectedRoute component={Holdings} />} />
       <Route path="/analysis" component={() => <ProtectedRoute component={Analysis} />} />
