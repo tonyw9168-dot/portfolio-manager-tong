@@ -2,13 +2,13 @@
   "meta": {
     "name": "FamilyWealth 家庭资产管理系统",
     "sourceUrl": "https://my-language-pal-33.lovable.app/",
-    "exportedAt": "2026-12-10T09:08:30.460Z",
+    "exportedAt": "2026-12-11T03:03:35.982Z",
     "snapshotDate": "2026-12-10",
-    "assetCount": 29,
+    "assetCount": 30,
     "fundingInflowCount": 6,
     "insuranceCount": 0,
-    "totalValueCny": 1055209.99,
-    "totalCostCny": 1161419.04,
+    "totalValueCny": 956033.8,
+    "totalCostCny": 1062242.85,
     "totalProfitCny": -107025.76,
     "unknownCostAssetCount": 2,
     "targetRatios": {
@@ -686,6 +686,46 @@
     {
       "cash_flows": [
         {
+          "amount": 30000,
+          "balance": 30000,
+          "date": "2026-05-31T03:28:00.000Z",
+          "description": "银行短信：转入",
+          "id": "0da6eed7-4c68-4072-879b-1acfcc8a6523"
+        },
+        {
+          "amount": -30000,
+          "balance": 0,
+          "date": "2026-05-31T03:30:00.000Z",
+          "description": "银行短信：售汇支出",
+          "id": "bc265a6b-1bef-4888-9608-0106f2208064"
+        }
+      ],
+      "category": "现金",
+      "cleared_config": null,
+      "cost": 0,
+      "created_at": "2026-12-11T03:02:06.765Z",
+      "currency": "CNY",
+      "current_price": 0,
+      "dca_config": null,
+      "history": null,
+      "holding_action": null,
+      "id": "d78c8e5f-6ce2-4e39-8f6d-e3f0d25c6129",
+      "manual_pnl": null,
+      "name": "民生银行人民币账户",
+      "quantity": 0,
+      "status": "holding",
+      "tags": null,
+      "trade_records": null,
+      "type": "Cash",
+      "updated_at": "2026-12-11T03:02:06.765Z",
+      "valuation": 0,
+      "quoteDate": "2026-05-31",
+      "quoteSource": "银行短信截图",
+      "notes": "5 月 31 日售汇支出 30,000.00 元后，可用余额为 0.00 元。"
+    },
+    {
+      "cash_flows": [
+        {
           "amount": 23008.49,
           "balance": 23008.49,
           "date": "2026-03-01T16:00:00.000Z",
@@ -796,11 +836,18 @@
           "date": "2026-05-22T16:00:00.000Z",
           "description": "系统余额校准",
           "id": "dad04971-7197-4290-8b06-d9a32ab8eb4b"
+        },
+        {
+          "amount": -99176.19,
+          "balance": 44989.48,
+          "date": "2026-12-06T06:10:00.000Z",
+          "description": "银行短信截图校准：跨行汇款后余额",
+          "id": "cbabc857-204f-4031-916a-7a69a8924b42"
         }
       ],
       "category": "现金",
       "cleared_config": null,
-      "cost": 144165.67,
+      "cost": 44989.48,
       "created_at": "2026-02-05T11:53:33.288459+00:00",
       "currency": "CNY",
       "current_price": 0,
@@ -815,8 +862,11 @@
       "tags": null,
       "trade_records": null,
       "type": "Cash",
-      "updated_at": "2026-05-23T14:33:45.774995+00:00",
-      "valuation": 144165.67
+      "updated_at": "2026-12-11T03:02:06.765Z",
+      "valuation": 44989.48,
+      "quoteDate": "2026-12-06",
+      "quoteSource": "银行短信截图",
+      "notes": "最新可见交易为 12 月 6 日支出 30,000.00 元，交易后余额 44,989.48 元。"
     },
     {
       "cash_flows": [
